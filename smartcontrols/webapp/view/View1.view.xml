@@ -1,0 +1,136 @@
+<mvc:View
+    controllerName="infy.smartcontrols.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:smartField="sap.ui.comp.smartfield"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+        showHeader="false"
+    >
+        <content>
+            <Panel
+                headerText="Smart Form"
+                expandable="true"
+                expanded="false"
+            >
+                <smartForm:SmartForm
+                    id="smartForm"
+                    title="Products"
+                    flexEnabled="false"
+                >
+                    <smartForm:Group>
+                        <smartForm:GroupElement>
+                            <smartField:SmartField
+                                textLabel="Product ID"
+                                value="{ProductID}"
+                            />
+                        </smartForm:GroupElement>
+                        <smartForm:GroupElement>
+                            <smartField:SmartField
+                                textLabel="Product Name"
+                                value="{ProductName}"
+                            />
+                        </smartForm:GroupElement>
+                        <smartForm:GroupElement>
+                            <smartField:SmartField
+                                textLabel="Quantity Per Unit"
+                                value="{QuantityPerUnit}"
+                            />
+                        </smartForm:GroupElement>
+                        <smartForm:GroupElement>
+                            <smartField:SmartField
+                                textLabel="Unit Price"
+                                value="{UnitPrice}"
+                            />
+                        </smartForm:GroupElement>
+                    </smartForm:Group>
+                </smartForm:SmartForm>
+            </Panel>
+
+            <Panel
+                headerText="Smart Table and filterbar"
+                expandable="true"
+                expanded="false"
+            >
+                <smartFilterBar:SmartFilterBar
+                    id="smartFilterBar"
+                    entitySet="Employees"
+                    persistencyKey="EmployeeSFB"
+                    initialise=".onSFBInit"
+                >
+                    <smartFilterBar:controlConfiguration>
+                        <smartFilterBar:ControlConfiguration
+                            key="EmployeeID"
+                            visibleInAdvancedArea="true"
+                        />
+                        <smartFilterBar:ControlConfiguration
+                            key="FirstName"
+                            visibleInAdvancedArea="true"
+                        />
+                        <smartFilterBar:ControlConfiguration
+                            key="City"
+                            visibleInAdvancedArea="true"
+                        />
+                        <smartFilterBar:ControlConfiguration
+                            key="Country"
+                            visibleInAdvancedArea="true"
+                        />
+                    </smartFilterBar:controlConfiguration>
+                </smartFilterBar:SmartFilterBar>
+
+                <!-- Smart Table -->
+
+                <smartTable:SmartTable
+                    useTablePersonalisation="true"
+                    id="idSmartTable"
+                    entitySet="Employees"
+                    smartFilterId="smartFilterBar"
+                    initiallyVisibleFields="EmployeeID,FirstName,LastName,Title,HomePhone,City,Country,Region,PostalCode"
+                    enableAutoBinding="true"
+                    enableExport="true"
+                    enableAutoColumnWidth="true"
+                    tableType="ResponsiveTable"
+                >
+                    <table:Table visibleRowCount="5">
+                        <table:columns>
+                            <table:Column width="11rem">
+                                <table:customData>
+                                    <core:CustomData
+                                        key="p13nData"
+                                        value='\{"columnKey": "EmployeeID","leadingProperty":"EmployeeID","columnIndex":0}'
+                                    />
+                                </table:customData>
+                                <Label text="Employee ID" />
+                                <table:template>
+                                    <Link
+                                        text="{EmployeeID}"
+                                        wrapping="false"
+                                    />
+                                </table:template>
+                            </table:Column>
+                             <table:Column width="11rem">
+                                <table:customData>
+                                    <core:CustomData
+                                        key="p13nData"
+                                        value='\{"columnKey": "Title","leadingProperty":"Title","columnIndex":3}'
+                                    />
+                                </table:customData>
+                                <Label text="Title" />
+                                <table:template>
+                                    <core:Icon src="{= ${Title} === 'Sales Representative' ? 'sap-icon://employee':'sap-icon://employee-approvals' }"></core:Icon>
+                                </table:template>
+                            </table:Column>
+                        </table:columns>
+                    </table:Table>
+                </smartTable:SmartTable>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

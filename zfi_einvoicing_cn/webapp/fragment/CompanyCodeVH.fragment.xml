@@ -1,0 +1,54 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="companyVHDialog"
+        title="Select Company Code"
+        contentHeight="70%"
+        contentWidth="520px"
+    >
+        <!-- Header search -->
+        <subHeader>
+            <Toolbar id="_IDGenToolbar1">
+                <SearchField
+                    id="companyCodeSearchField"
+                    width="100%"
+                    placeholder="Search by company code, name, or country"
+                    liveChange=".onCompanyVHLiveChange"
+                    search=".onCompanyVHSearch"
+                    showSearchButton="true"
+                    showRefreshButton="true"
+                    
+                />
+            </Toolbar>
+        </subHeader>
+
+        <!-- Single-select list -->
+        <List
+            id="companyCodeList"
+            mode="SingleSelectMaster"
+            includeItemInSelection="true"
+            itemPress=".onCompanyCodeListItemPress"
+            items="{
+        path: 'companyModel>/A_CompanyCode',
+        parameters: { $select:'CompanyCode,CompanyCodeName,Country', $top: 100 }
+      }"
+        >
+            <StandardListItem id="_IDGenStandardListItem"
+                type="Active"
+                title="{= ${companyModel>CompanyCode} + ' — ' + ${companyModel>CompanyCodeName} }"
+                description="{companyModel>CompanyCodeName}"
+                info="{companyModel>Country}"
+            />
+        </List>
+
+        <!-- Footer buttons -->            
+        <endButton>
+            <Button id="_IDGenButton"
+                text="Cancel"
+                press=".onCompanyCodeDialogCancel"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

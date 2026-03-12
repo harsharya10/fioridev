@@ -1,0 +1,230 @@
+<mvc:View
+    controllerName="com.sap.atlascopco.zfieinvoicingcn.controller.Main"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:f="sap.f"
+>
+    <!-- ==================== DYNAMIC PAGE (pin + collapse) ==================== -->
+    <f:DynamicPage
+        id="dpMain"
+        showFooter="false"
+        toggleHeaderOnTitleClick="true"
+        class="sapUiContentPadding"
+    >
+        <!-- ==================== TITLE AREA ==================== -->
+        <f:title>
+            <f:DynamicPageTitle id="dpTitle">
+                <!-- Heading: Variant Management -->
+                <f:heading>
+                    <VariantManagement
+                        id="vm"
+                        select=".onSelect"
+                        save=".onSave"
+                        manage=".onManage"
+                        showFooter="true"
+                        popoverTitle="My Views"
+                    >
+                    </VariantManagement>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- ==================== COLLAPSIBLE HEADER AREA ==================== -->
+        <f:header>
+            <f:DynamicPageHeader
+                id="dpHeader"
+                pinnable="true"
+            >
+                <!-- Your Filter Bar in the header (collapsible) -->
+                <fb:FilterBar
+                    id="fb"
+                    showGoOnFB="true"
+                    useToolbar="true"
+                    considerGroupTitle="false"
+                    search=".onFBSearch"
+                    showRestoreButton="false"
+                    showFilterConfiguration="false"
+                >
+                    <fb:filterGroupItems>
+                        <!-- Company Code -->
+                        <fb:FilterGroupItem
+                            id="_IDGenFilterGroupItem"
+                            groupName="Basic"
+                            name="Bukrs"
+                            label="Company Code"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <Input
+                                    id="fbBukrs"
+                                    width="100%"
+                                    required="true"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onCompanyCodeVH"
+                                    maxLength="4"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <!-- Period -->
+                        <fb:FilterGroupItem
+                            id="_IDGenFilterGroupItem1"
+                            groupName="Basic"
+                            name="Period"
+                            label="Period"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <Input
+                                    id="fbPeriod"
+                                    type="Number"
+                                    maxLength="3"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <!-- Fiscal Year -->
+                        <fb:FilterGroupItem
+                            id="_IDGenFilterGroupItem2"
+                            groupName="Basic"
+                            name="FiscalYr"
+                            label="Fiscal Year"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <Input
+                                    id="fbYear"
+                                    type="Number"
+                                    maxLength="4"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <!-- Document Number -->
+                        <fb:FilterGroupItem
+                            id="_IDGenFilterGroupItem3"
+                            groupName="Basic"
+                            name="InvNoRange"
+                            label="Document Number"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <MultiInput
+                                    id="multiDocNoRange"
+                                    width="16rem"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onAccDocVH"
+                                    change=".onDocNoRangeChange"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <!-- Document Date -->
+                        <fb:FilterGroupItem
+                            id="_IDGenFilterGroupItem4"
+                            groupName="Basic"
+                            name="Date"
+                            label="Document Date"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <DateRangeSelection
+                                    id="fbDrs"
+                                    required="true"
+                                    displayFormat="dd.MM.yyyy"
+                                    valueFormat="yyyy-MM-dd"
+                                    placeholder="Select date range"
+                                    change=".onClearVS"
+                                />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <!-- File Format -->
+                        <fb:FilterGroupItem
+                            id="_IDGenFilterGroupItem5"
+                            groupName="Basic"
+                            name="FileFormat"
+                            label="File Format"
+                            visibleInFilterBar="true"
+                        >
+                            <fb:control>
+                                <ComboBox
+                                    id="fbFormat"
+                                    required="true"
+                                    selectedKey="{ui>/fileFormat}"
+                                    change=".onFileFormatChange"
+
+                                >
+                                    <items>
+                                        <core:Item
+                                            id="_IDGenItem1"
+                                            key="DOM"
+                                            text="Domestic"
+                                        />
+                                        <core:Item
+                                            id="_IDGenItem2"
+                                            key="EXP"
+                                            text="Export"
+                                        />
+                                    </items>
+                                </ComboBox>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- ==================== CONTENT AREA ==================== -->
+        <f:content>
+            <VBox
+                id="_IDGenVBox"
+                class="sapUiContentPadding"
+                fitContainer="true"
+            >
+                <!-- Domestic Table -->
+                <smartTable:SmartTable
+                    id="stDomestic"
+                    entitySet="ZttDomesticSet"
+                    tableType="Table"
+                    header="Domestic"
+                    width="100%"
+                    height="100%"
+                    showRowCount="true"
+                    initialise=".onSTInit"
+                    useTablePersonalisation="true"
+                    useVariantManagement="false"
+                    enableAutoColumnWidth="true"
+                    enableExport="true"
+                    initiallyVisibleFields="ItemType,InEx,CustCode,Customer,CountryCode,InvNo,LineNo,LocalExport,DocDate,ProductNo,CustOption,Description,ItemCls,Pgc,SalesType,Quantity,Currency,SalesPrice,ExchRate,ExclVat,Vat,InclVat,Account,CustPo,Plc,CustPoLine,UserId"
+                    enableAutoBinding="false"
+                   
+                    
+                />
+
+                <!-- Export Table -->
+                <smartTable:SmartTable
+                    id="stExport"
+                    entitySet="ZttExportSet"
+                    tableType="Table"
+                    header="Export"
+                    visible="false"
+                    width="100%"
+                    height="100%"
+                    initialise=".onSTInit"
+                    useTablePersonalisation="true"
+                    showRowCount="true"
+                    useVariantManagement="false"
+                    enableAutoColumnWidth="true"
+                    enableExport="true"
+                    initiallyVisibleFields="PeriodMonth,TbdMonth,CustCode,CustName,InvNo,LineNo,InvDate,Currency,ExchRate,ProductNo,ProdDesc1,ProdDesc2,Quantity,Unit,UnitPrice,SalesAmtFor,SalesAmtRmb,Account"
+                    enableAutoBinding="false"
+                />
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

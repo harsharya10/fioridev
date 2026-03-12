@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: com.sap.atlascopco.zfieinvoicingcn
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: MD2_110
+          url: http://md2sapr3.emea.group.atlascopco.com:44341
+          client: '110'
+        app:
+          name: ZFIEINVOICINGCN
+          description: China Golden Tax System E-Invoicing
+          package: ZFIN
+          transport: MD2K912839
+        exclude:
+          - /test/

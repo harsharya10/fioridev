@@ -1,0 +1,59 @@
+{
+  "Employees": [
+    {
+      "jobTitleName": "Software Engineer",
+      "firstName": "Amit",
+      "lastName": "Sharma",
+      "preferredFullName": "Amit Sharma",
+      "employeeCode": "E1023",
+      "region": "North India",
+      "phoneNumber": "+91-9876543210",
+      "emailAddress": "amit.sharma@example.com",
+      "active": "O"
+    },
+    {
+      "jobTitleName": "Data Analyst",
+      "firstName": "Priya",
+      "lastName": "Mehta",
+      "preferredFullName": "Priya Mehta",
+      "employeeCode": "E1045",
+      "region": "West India",
+      "phoneNumber": "+91-9123456780",
+      "emailAddress": "priya.mehta@example.com",
+      "active": true
+    },
+    {
+      "jobTitleName": "HR Manager",
+      "firstName": "Ravi",
+      "lastName": "Kumar",
+      "preferredFullName": "Ravi Kumar",
+      "employeeCode": "E1078",
+      "region": "South India",
+      "phoneNumber": "+91-9988776655",
+      "emailAddress": "ravi.kumar@example.com",
+      "active": false
+    },
+    {
+      "jobTitleName": "Product Designer",
+      "firstName": "Sneha",
+      "lastName": "Rao",
+      "preferredFullName": "Sneha Rao",
+      "employeeCode": "E1102",
+      "region": "East India",
+      "phoneNumber": "+91-9090909090",
+      "emailAddress": "sneha.rao@example.com",
+      "active": "O"
+    },
+    {
+      "jobTitleName": "DevOps Engineer",
+      "firstName": "Karan",
+      "lastName": "Singh",
+      "preferredFullName": "Karan Singh",
+      "employeeCode": "E1120",
+      "region": "Central India",
+      "phoneNumber": "+91-9812345678",
+      "emailAddress": "karan.singh@example.com",
+      "active": true
+    }
+  ]
+}

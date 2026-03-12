@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog>
+        <content>
+            <Input id="idInput" ></Input>
+            <Button
+                text="Dialog Button"
+                press="onDialogPress"
+            />
+        </content>
+        <beginButton>
+            <Button
+                text="save"
+                press="onSavePress"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="close"
+                press="onClosePress"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
+

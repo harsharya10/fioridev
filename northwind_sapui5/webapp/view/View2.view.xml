@@ -1,0 +1,48 @@
+<mvc:View
+    controllerName="infy.northwindsapui5.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Page
+        id="page2"
+        title="{i18n>title}"
+    >
+        <content>
+            <Button
+                text="Go to View1"
+                press="onGoToView1"
+            />
+            <f:SimpleForm
+                id="idSimpleForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                title="Employee Details"
+                labelSpanXL="3"
+                labelSpanL="3"
+                labelSpanM="3"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="4"
+                emptySpanL="4"
+                emptySpanM="4"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false"
+            >
+                <f:content>
+                    <Label text="Name" />
+                    <Text text="{EmployeeModel>/EmpDetail/0/FirstName} {EmployeeModel>/EmpDetail/0/LastName}"/>
+					<Label text="Title" />
+                    <Text text="{EmployeeModel>/EmpDetail/0/Title}"/>
+					<Label text="Country" />
+                    <Text text="{EmployeeModel>/EmpDetail/0/Country}"/>
+					<Label text="EmployeeID" />
+                    <Text text="{EmployeeModel>/EmpDetail/0/EmployeeID}"/>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>

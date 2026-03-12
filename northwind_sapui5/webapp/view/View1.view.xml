@@ -1,0 +1,56 @@
+<mvc:View
+    controllerName="infy.northwindsapui5.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <Button text="Go to View2" press="onGoToView2"></Button>
+            <!-- <Button
+                text="Fetch Data"
+                press="onGetData"
+            /> -->
+            <Panel
+                headerText="List after oData read"
+                expandable="true"
+                
+            >
+            <Button id="idButton" icon="sap-icon://copy" text="Copy" press="copyDialogButton" ></Button>
+                <List id="idList" items="{EmployeeModel>/Employees}">
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <ToolbarSpacer ></ToolbarSpacer>
+                            <SearchField liveChange="onLiveChange" search="onSearch" width="200px"></SearchField>
+                            <Button icon="sap-icon://sort" press="onSort"></Button>
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <items>
+                        <StandardListItem
+                            type="Active"
+                            press="onListItemPress"
+                            title="{EmployeeModel>FirstName}"
+                            description="{EmployeeModel>Title}"
+                        />
+                    </items>
+                </List>
+            </Panel>
+            <!-- <Panel
+                headerText="List with direct oData binding"
+                class="sapUiResponsiveMargin"
+                expandable="true"
+            >
+                <List items="{/Employees}">
+                    <items>
+                        <StandardListItem
+                            title="{FirstName}"
+                            description="{Title}"
+                        />
+                    </items>
+                </List>
+            </Panel> -->
+        </content>
+    </Page>
+</mvc:View>

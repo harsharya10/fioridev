@@ -1,0 +1,20 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:vh="sap.ui.comp.valuehelpdialog"
+>
+
+    <vh:ValueHelpDialog
+        id="accountDocVHDialog"
+        title="Accounting Document Number"
+        key="AccountingDocument"
+        descriptionKey="AccountingDocument"
+        supportRanges="true"
+        supportRangesOnly="true"
+        ok=".onAccDocVHOk"
+        cancel=".onAccDocVHCancel"
+        afterOpen=".onAccDocVHAfterOpen"
+        afterClose="onAccDocVHAfterClose"
+        filterMode="true"
+    />
+</core:FragmentDefinition>

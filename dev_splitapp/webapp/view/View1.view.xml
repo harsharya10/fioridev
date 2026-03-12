@@ -1,0 +1,77 @@
+<mvc:View
+    xmlns:f="sap.ui.layout.form"
+    controllerName="infy.devsplitapp.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <SplitApp
+        id="SplitAppDemo"
+        initialDetail="detail"
+        initialMaster="master"
+    >
+        <detailPages>
+            <Page
+                id="detailPage"
+                title="Detail Page"
+            >
+                <content>
+                    <f:SimpleForm
+                        id="idSimpleForm"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        title="Employee Details"
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="3"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="4"
+                        emptySpanL="4"
+                        emptySpanM="4"
+                        emptySpanS="0"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <Label text="Name" />
+                            <Text
+                                text="{EmployeeModel>FirstName}{EmployeeModel>LasttName}"
+                            />
+                            <Label text="Title" />
+                            <Text text="{EmployeeModel>Title}" />
+                            <Label text="Country" />
+                            <Text text="{EmployeeModel>Country}" />
+                            <Label text="EmployeeID" />
+                            <Text text="{EmployeeModel>EmployeeID}" />
+                        </f:content>
+                    </f:SimpleForm>
+                </content>
+            </Page>
+        </detailPages>
+        <masterPages>
+            <Page
+                id="masterPage"
+                title="Master Page"
+            >
+                <content>
+                    <List
+                        id="idList"
+                        items="{EmployeeModel>/Employees}"
+                        headerText="Employees"
+                    >
+                        <items>
+                            <StandardListItem
+                                type="Active"
+                                press="onListItemPress"
+                                title="{EmployeeModel>FirstName}"
+                                description="{EmployeeModel>Title}"
+                            />
+                        </items>
+                    </List>
+                </content>
+            </Page>
+        </masterPages>
+    </SplitApp>
+</mvc:View>

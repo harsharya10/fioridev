@@ -1,0 +1,155 @@
+{
+  "_version": "1.9.0",
+  "sap.app": {
+    "id": "com.sap.atlascopco.zfieinvoicingcn",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.2",
+      "toolsId": "1aede955-c8ba-499e-b1c2-e5023772e2d6"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZFI_EINVOICING_CN_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "companyService": {
+        "uri": "/sap/opu/odata/sap/API_COMPANYCODE_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ZEINVOICE_CN_REPORT-display": {
+          "semanticObject": "ZEINVOICE_CN_REPORT",
+          "action": "display",
+          "title": "{{ZEINVOICE_CN_REPORT-display.flpTitle}}",
+          "subTitle": "{{ZEINVOICE_CN_REPORT-display.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.11",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.comp": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.sap.atlascopco.zfieinvoicingcn.i18n.i18n"
+        }
+      },
+      "": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "json": true,
+          "loadMetadataAsync": true,
+          "useBatch": true,
+          "refreshAfterChange": true,
+          "defaultCountMode": "Inline",
+          "messageScope": "BusinessObject"
+        }
+      },
+      "companyModel": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "dataSource": "companyService",
+        "settings": {
+          "json": true,
+          "useBatch": true,
+          "loadMetadataAsync": true,
+          "defaultCountMode": "Inline",
+          "messageScope": "BusinessObject"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.sap.atlascopco.zfieinvoicingcn.view",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "RouteMain",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMain"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMain": {
+          "id": "Main",
+          "name": "Main"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.sap.atlascopco.zfieinvoicingcn.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

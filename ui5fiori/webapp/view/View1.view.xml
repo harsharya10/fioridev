@@ -1,0 +1,59 @@
+<mvc:View
+    xmlns:core="sap.ui.core"
+    controllerName="com.infy.ui5fiori.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <Button
+                id="idDialog"
+                text="{i18n>openDialog}"
+                press="onOpenDialog"
+            />
+            <Table
+                id="idTable"
+                items="{sampleModel>/Employees}"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Name" />
+                    </Column>
+                    <Column>
+                        <Text text="Employee Code" />
+                    </Column>
+                    <Column>
+                        <Text text="Region" />
+                    </Column>
+                    <Column>
+                        <Text text="Phone Number" />
+                    </Column>
+                    <Column>
+                        <Text text="Email Address" />
+                    </Column>
+                    <Column>
+                        <Text text="Active" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{sampleModel>preferredFullName}" />
+                            <Text text="{sampleModel>employeeCode}" />
+                            <Text text="{sampleModel>region}" />
+                            <Text text="{sampleModel>phoneNumber}" />
+                            <Text text="{sampleModel>emailAddress}" />
+                            <core:Icon
+                                src="{path: 'sampleModel>active', formatter: '.formatter.getActiveIcon'}" color="{path: 'sampleModel>active', formatter: '.formatter.getColor'}"
+                            />
+                            <!-- {= ${sampleModel>active} === true ?  'sap-icon://accept' : 'sap-icon://decline' } -->
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

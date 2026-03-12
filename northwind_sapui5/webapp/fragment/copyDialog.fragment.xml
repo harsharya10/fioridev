@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog id="idDialog">
+       <Table id="orderTable" headerText="Order Table">		
+       <columns>
+            <Column>
+                <Text text="Order"></Text>
+            </Column>
+            <Column>
+                <Text text="Shipped Country"></Text>
+            </Column>
+       </columns>	
+	</Table>
+    <endButton>
+        <Button text="Close" id="closeButton" press="idCloseButton" ></Button>
+    </endButton>
+    
+    </Dialog>
+</core:FragmentDefinition>
+
